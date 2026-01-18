@@ -15,9 +15,11 @@ from app.models.agent import Agent
 from app.models.command import Command, CommandType, CommandStatus
 from app.schemas.miner import (
     MinerCreate, MinerUpdate, MinerResponse, MinerWithMetrics,
-    MinerBulkAction, MinerFilter,
+    MinerBulkAction, MinerFilter, SimulatedMinerCreate,
 )
 from app.schemas.command import CommandCreate, CommandResponse
+from app.services.simulator import simulator_client
+from app.config import settings
 
 router = APIRouter()
 
@@ -164,6 +166,155 @@ async def create_miner(data: MinerCreate, current_user: OperatorUser, db: DbSess
     db.add(miner)
     await db.commit()
     await db.refresh(miner)
+    return miner
+
+
+# Mapping from (manufacturer, model) to simulator miner type
+SIMULATOR_MODEL_MAP = {
+    ("bitmain", "S9"): "antminer_s9",
+    ("bitmain", "S19"): "antminer_s19",
+    ("bitmain", "S19 Pro"): "antminer_s19_pro",
+    ("bitmain", "S19 XP"): "antminer_s19_xp",
+    ("bitmain", "S21"): "antminer_s21",
+    ("microbt", "M30S++"): "whatsminer_m30s",
+    ("microbt", "M50S"): "whatsminer_m50",
+    ("microbt", "M60S"): "whatsminer_m60",
+}
+
+# Model display names for the database
+SIMULATOR_MODEL_NAMES = {
+    "antminer_s9": "Antminer S9",
+    "antminer_s19": "Antminer S19",
+    "antminer_s19_pro": "Antminer S19 Pro",
+    "antminer_s19_xp": "Antminer S19 XP",
+    "antminer_s21": "Antminer S21",
+    "whatsminer_m30s": "Whatsminer M30S++",
+    "whatsminer_m50": "Whatsminer M50S",
+    "whatsminer_m60": "Whatsminer M60S",
+}
+
+
+def _generate_simulated_ip(site_id: UUID, existing_count: int) -> str:
+    """Generate a unique IP address for a simulated miner."""
+    # Use 10.x.x.x range for simulated miners
+    base = 10
+    site_octet = hash(str(site_id)) % 256
+    miner_octet = (existing_count + 1) % 256
+    subnet_octet = ((existing_count + 1) // 256) % 256
+    return f"{base}.{site_octet}.{subnet_octet}.{miner_octet}"
+
+
+@router.post("/miners/simulated", response_model=MinerResponse, status_code=status.HTTP_201_CREATED)
+async def create_simulated_miner(
+    data: SimulatedMinerCreate,
+    current_user: OperatorUser,
+    db: DbSession,
+):
+    """Create a simulated miner via the simulator."""
+    # Check if simulator is enabled
+    if not settings.simulator_enabled:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Simulator is not enabled",
+        )
+
+    # Validate site ownership
+    result = await db.execute(
+        select(Site).where(
+            Site.id == data.site_id,
+            Site.organization_id == current_user.organization_id,
+        )
+    )
+    site = result.scalar_one_or_none()
+    if not site:
+        raise HTTPException(status_code=404, detail="Site not found")
+
+    # Map model name to simulator type
+    miner_type = SIMULATOR_MODEL_MAP.get((data.manufacturer.lower(), data.model))
+    if not miner_type:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Unknown miner model: {data.manufacturer} {data.model}",
+        )
+
+    # Generate unique miner ID
+    from uuid import uuid4
+    miner_id = uuid4()
+
+    # Generate IP if not provided
+    if not data.ip_address:
+        # Count existing miners for this site to generate unique IP
+        count_result = await db.execute(
+            select(func.count()).select_from(Miner).where(Miner.site_id == data.site_id)
+        )
+        existing_count = count_result.scalar() or 0
+        ip_address = _generate_simulated_ip(data.site_id, existing_count)
+    else:
+        ip_address = data.ip_address
+
+    # Check for duplicate IP
+    result = await db.execute(
+        select(Miner).where(
+            Miner.site_id == data.site_id,
+            Miner.ip_address == ip_address,
+        )
+    )
+    if result.scalar_one_or_none():
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Miner with this IP already exists at this site",
+        )
+
+    # Build simulator config
+    sim_config = {
+        "id": str(miner_id),
+        "miner_type": miner_type,
+        "ip_address": ip_address,
+        "hostname": data.hostname or f"sim-{miner_type.replace('_', '-')}-{str(miner_id)[:8]}",
+    }
+
+    # Add pool config if provided
+    if data.pool_url:
+        sim_config["pools"] = [{
+            "url": data.pool_url,
+            "user": data.pool_worker or "worker.001",
+            "password": "x",
+            "priority": 0,
+        }]
+
+    # Create miner in simulator
+    try:
+        await simulator_client.create_miner(sim_config)
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Failed to create simulated miner: {str(e)}",
+        )
+
+    # Determine manufacturer enum
+    from app.models.miner import MinerManufacturer
+    manufacturer_enum = (
+        MinerManufacturer.BITMAIN if data.manufacturer.lower() == "bitmain"
+        else MinerManufacturer.MICROBT if data.manufacturer.lower() == "microbt"
+        else MinerManufacturer.OTHER
+    )
+
+    # Create miner record in database
+    miner = Miner(
+        id=miner_id,
+        site_id=data.site_id,
+        agent_id=data.agent_id,
+        ip_address=ip_address,
+        hostname=sim_config["hostname"],
+        manufacturer=manufacturer_enum,
+        model=SIMULATOR_MODEL_NAMES.get(miner_type, data.model),
+        status=MinerStatus.ONLINE,
+        tags=json.dumps(["simulated"]),
+    )
+    db.add(miner)
+    await db.commit()
+    await db.refresh(miner)
+
     return miner
 
 

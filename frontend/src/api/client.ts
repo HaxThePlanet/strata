@@ -116,11 +116,21 @@ export const dashboardApi = {
   getStats: () => apiClient.get<DashboardStats>('/metrics/dashboard'),
 }
 
+export interface CreateSimulatedMinerRequest {
+  site_id: string
+  manufacturer: 'bitmain' | 'microbt'
+  model: string
+  ip_address?: string
+  hostname?: string
+}
+
 export const minersApi = {
   list: (params?: { site_id?: string; status?: string; page?: number }) =>
     apiClient.get<Miner[]>('/miners', { params }),
   get: (id: string) => apiClient.get<MinerWithMetrics>(`/miners/${id}`),
   create: (data: Partial<Miner>) => apiClient.post<Miner>('/miners', data),
+  createSimulated: (data: CreateSimulatedMinerRequest) =>
+    apiClient.post<Miner>('/miners/simulated', data),
   update: (id: string, data: Partial<Miner>) => apiClient.patch<Miner>(`/miners/${id}`, data),
   delete: (id: string) => apiClient.delete(`/miners/${id}`),
   sendCommand: (id: string, command: string, params?: Record<string, unknown>) =>

@@ -10,7 +10,9 @@ import {
   CheckCircle,
   XCircle,
   AlertTriangle,
+  Plus,
 } from 'lucide-react'
+import AddMinerDialog from '../components/AddMinerDialog'
 import clsx from 'clsx'
 
 // Extended Miner type with WebSocket metadata
@@ -33,6 +35,7 @@ export default function MinersPage() {
   const [statusFilter, setStatusFilter] = useState<string>('')
   const [selectedMiners, setSelectedMiners] = useState<string[]>([])
   const [highlightedRows, setHighlightedRows] = useState<Set<string>>(new Set())
+  const [showAddDialog, setShowAddDialog] = useState(false)
   const previousMinersRef = useRef<MinerWithMeta[] | null>(null)
 
   const wsStatus = useWebSocketStore((state) => state.status)
@@ -130,16 +133,21 @@ export default function MinersPage() {
         </div>
         <div className="flex gap-2">
           {selectedMiners.length > 0 && (
-            <>
-              <button
-                onClick={() => bulkRebootMutation.mutate(selectedMiners)}
-                className="btn btn-secondary flex items-center gap-2"
-              >
-                <RotateCw className="h-4 w-4" />
-                Reboot Selected ({selectedMiners.length})
-              </button>
-            </>
+            <button
+              onClick={() => bulkRebootMutation.mutate(selectedMiners)}
+              className="btn btn-secondary flex items-center gap-2"
+            >
+              <RotateCw className="h-4 w-4" />
+              Reboot Selected ({selectedMiners.length})
+            </button>
           )}
+          <button
+            onClick={() => setShowAddDialog(true)}
+            className="btn btn-primary flex items-center gap-2"
+          >
+            <Plus className="h-4 w-4" />
+            Add Miner
+          </button>
         </div>
       </div>
 
@@ -276,6 +284,17 @@ export default function MinersPage() {
           </table>
         </div>
       </div>
+
+      {/* Add Miner Dialog */}
+      {showAddDialog && (
+        <AddMinerDialog
+          onClose={() => setShowAddDialog(false)}
+          onSuccess={() => {
+            setShowAddDialog(false)
+            queryClient.invalidateQueries({ queryKey: ['miners'] })
+          }}
+        />
+      )}
     </div>
   )
 }

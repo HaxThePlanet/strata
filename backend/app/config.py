@@ -93,6 +93,10 @@ class Settings(BaseSettings):
     metrics_batch_size: int = 1000
     metrics_retention_days: int = 30
 
+    # Simulator settings
+    simulator_enabled: bool = True
+    simulator_api_url: str = "http://localhost:8080"
+
 
 @lru_cache
 def get_settings() -> Settings:

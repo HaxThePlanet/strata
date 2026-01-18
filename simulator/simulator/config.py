@@ -8,6 +8,7 @@ from pydantic_settings import BaseSettings
 
 class MinerType(str, Enum):
     """Supported miner types."""
+    ANTMINER_S9 = "antminer_s9"
     ANTMINER_S19 = "antminer_s19"
     ANTMINER_S19_PRO = "antminer_s19_pro"
     ANTMINER_S19_XP = "antminer_s19_xp"
@@ -67,6 +68,21 @@ class MinerSpecs(BaseModel):
 
 # Predefined miner specifications
 MINER_SPECS: dict[MinerType, MinerSpecs] = {
+    MinerType.ANTMINER_S9: MinerSpecs(
+        model="Antminer S9",
+        manufacturer="Bitmain",
+        hashrate_th=14.0,
+        power_watts=1350,
+        hashboards=3,
+        chips_per_board=63,
+        fans=2,
+        max_temp=85,
+        min_fan_speed=2000,
+        max_fan_speed=6000,
+        firmware_version="Antminer-S9-2019.09.01",
+        low_power_mult=0.7,
+        high_power_mult=1.05,
+    ),
     MinerType.ANTMINER_S19: MinerSpecs(
         model="Antminer S19",
         manufacturer="Bitmain",

@@ -117,3 +117,15 @@ class MinerFilter(BaseModel):
     search: str | None = None
     page: int = 1
     page_size: int = 50
+
+
+class SimulatedMinerCreate(BaseModel):
+    """Schema for creating a simulated miner."""
+    site_id: UUID
+    agent_id: UUID | None = None
+    manufacturer: str  # "bitmain" | "microbt"
+    model: str  # "S9", "S19", "M50S", etc.
+    ip_address: str | None = None
+    hostname: str | None = None
+    pool_url: str | None = None
+    pool_worker: str | None = None
