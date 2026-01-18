@@ -98,13 +98,13 @@ export default function WorkerCard({ worker, selected, onSelect, onReboot, compa
   return (
     <div
       className={clsx(
-        'card p-0 overflow-hidden transition-all duration-200 hover:border-white/20',
+        'card glass-frost glass-hover-glow p-0 overflow-hidden transition-all duration-200',
         selected && 'ring-2 ring-primary-500',
         config.glow
       )}
     >
       {/* Header */}
-      <div className="flex items-center justify-between p-4 border-b border-white/10 bg-white/5">
+      <div className="flex items-center justify-between p-4 border-b border-white/[0.08] glass-layered glass-shine">
         <div className="flex items-center gap-3">
           <input
             type="checkbox"
@@ -202,7 +202,7 @@ export default function WorkerCard({ worker, selected, onSelect, onReboot, compa
       </div>
 
       {/* Footer Stats */}
-      <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 text-center text-xs">
+      <div className="grid grid-cols-3 divide-x divide-white/10 border-t border-white/[0.08] text-center text-xs glass-inset">
         <div className="px-3 py-2">
           <span className="text-white/50">Pool: </span>
           <span className="text-white truncate">{worker.pool}</span>

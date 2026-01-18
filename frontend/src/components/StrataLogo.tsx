@@ -8,11 +8,11 @@ interface StrataLogoProps {
 export default function StrataLogo({
   size = 32,
   className = '',
-  variant = 'icon',
+  variant = 'login',
   showGlow = false,
 }: StrataLogoProps) {
   const isLogin = variant === 'login'
-  const glowFilter = showGlow ? 'url(#glow)' : undefined
+  const id = Math.random().toString(36).slice(2, 8)
 
   return (
     <svg
@@ -24,98 +24,63 @@ export default function StrataLogo({
       className={className}
     >
       <defs>
-        {/* Gradient for outer hexagon stroke */}
-        <linearGradient id="hexStroke" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#60a5fa" />
-          <stop offset="50%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#1d4ed8" />
+        {/* Vertical gradient for the S layers */}
+        <linearGradient id={`strataGrad-${id}`} x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#93c5fd" />
+          <stop offset="35%" stopColor="#3b82f6" />
+          <stop offset="100%" stopColor="#1e40af" />
         </linearGradient>
 
-        {/* Gradients for internal strata layers */}
-        <linearGradient id="strataTop" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#60a5fa" />
-          <stop offset="100%" stopColor="#93c5fd" />
-        </linearGradient>
-
-        <linearGradient id="strataMid" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#3b82f6" />
-          <stop offset="100%" stopColor="#60a5fa" />
-        </linearGradient>
-
-        <linearGradient id="strataBottom" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="#1d4ed8" />
-          <stop offset="100%" stopColor="#3b82f6" />
-        </linearGradient>
-
-        {/* Glow effect for login variant */}
+        {/* Glow effect */}
         {showGlow && (
-          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+          <filter id={`glow-${id}`} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
             <feMerge>
               <feMergeNode in="coloredBlur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
         )}
-
-        {/* Clip path for hexagon shape */}
-        <clipPath id="hexClip">
-          <path d="M32 4 L56 18 L56 46 L32 60 L8 46 L8 18 Z" />
-        </clipPath>
       </defs>
 
-      {/* Outer hexagon */}
-      <path
-        d="M32 4 L56 18 L56 46 L32 60 L8 46 L8 18 Z"
-        fill="none"
-        stroke="url(#hexStroke)"
-        strokeWidth={isLogin ? 2.5 : 2}
-        filter={glowFilter}
-      />
-
-      {/* Internal strata layers (clipped to hexagon) */}
-      <g clipPath="url(#hexClip)">
-        {/* Top layer */}
-        <rect
-          x="16"
-          y="18"
-          width="32"
-          height="6"
-          rx="1.5"
-          fill="url(#strataTop)"
-          opacity="0.9"
+      {/* Layered S shape - 4 horizontal bars forming an abstract S */}
+      <g filter={showGlow ? `url(#glow-${id})` : undefined}>
+        {/* Top bar - curves right */}
+        <path
+          d="M16 8 H44 Q52 8 52 16 Q52 20 44 20 H24"
+          fill="none"
+          stroke={`url(#strataGrad-${id})`}
+          strokeWidth={isLogin ? 6 : 5}
+          strokeLinecap="round"
         />
 
-        {/* Middle layer */}
-        <rect
-          x="14"
-          y="29"
-          width="36"
-          height="6"
-          rx="1.5"
-          fill="url(#strataMid)"
-          opacity="0.95"
+        {/* Upper-mid bar - connects right side */}
+        <path
+          d="M28 24 H46 Q54 24 54 32"
+          fill="none"
+          stroke={`url(#strataGrad-${id})`}
+          strokeWidth={isLogin ? 6 : 5}
+          strokeLinecap="round"
         />
 
-        {/* Bottom layer */}
-        <rect
-          x="16"
-          y="40"
-          width="32"
-          height="6"
-          rx="1.5"
-          fill="url(#strataBottom)"
-          opacity="0.9"
+        {/* Lower-mid bar - connects left side */}
+        <path
+          d="M10 32 Q10 40 18 40 H36"
+          fill="none"
+          stroke={`url(#strataGrad-${id})`}
+          strokeWidth={isLogin ? 6 : 5}
+          strokeLinecap="round"
+        />
+
+        {/* Bottom bar - curves left */}
+        <path
+          d="M40 44 H20 Q12 44 12 52 Q12 56 20 56 H48"
+          fill="none"
+          stroke={`url(#strataGrad-${id})`}
+          strokeWidth={isLogin ? 6 : 5}
+          strokeLinecap="round"
         />
       </g>
-
-      {/* Subtle inner highlight on hexagon */}
-      <path
-        d="M32 6 L54 19 L54 45 L32 58 L10 45 L10 19 Z"
-        fill="none"
-        stroke="rgba(255,255,255,0.1)"
-        strokeWidth="1"
-      />
     </svg>
   )
 }

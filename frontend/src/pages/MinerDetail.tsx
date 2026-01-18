@@ -150,8 +150,8 @@ export default function MinerDetailPage() {
       </Link>
 
       {/* Header Card */}
-      <div className="card p-0 overflow-hidden">
-        <div className="flex items-center justify-between p-6 border-b border-white/10 bg-white/5">
+      <div className="card glass-deep p-0 overflow-hidden">
+        <div className="flex items-center justify-between p-6 border-b border-white/[0.08] glass-shine">
           <div className="flex items-center gap-4">
             {/* Status Indicator */}
             <div className={clsx(
@@ -287,7 +287,7 @@ export default function MinerDetailPage() {
           {/* Charts Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Hashrate Chart */}
-            <div className="card">
+            <div className="card glass-frost glass-shine">
               <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
                 <Activity className="w-5 h-5 text-green-400" />
                 Hashrate (24h)
@@ -320,7 +320,7 @@ export default function MinerDetailPage() {
             </div>
 
             {/* Temperature Chart */}
-            <div className="card">
+            <div className="card glass-frost glass-shine">
               <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
                 <Thermometer className="w-5 h-5 text-blue-400" />
                 Temperature (24h)
@@ -350,26 +350,26 @@ export default function MinerDetailPage() {
           {/* Details Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Mining Stats */}
-            <div className="card">
+            <div className="card glass-frost glass-shine">
               <h3 className="text-lg font-semibold text-white mb-4">Mining Statistics</h3>
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-white/5 rounded-lg p-3">
+                <div className="glass-inset rounded-lg p-3">
                   <p className="text-xs text-white/50 mb-1">Accepted Shares</p>
                   <p className="text-lg font-semibold text-green-400">{extendedMiner.acceptedShares.toLocaleString()}</p>
                 </div>
-                <div className="bg-white/5 rounded-lg p-3">
+                <div className="glass-inset rounded-lg p-3">
                   <p className="text-xs text-white/50 mb-1">Rejected Shares</p>
                   <p className={clsx('text-lg font-semibold', extendedMiner.rejectedShares > 0 ? 'text-red-400' : 'text-white')}>
                     {extendedMiner.rejectedShares.toLocaleString()}
                   </p>
                 </div>
-                <div className="bg-white/5 rounded-lg p-3">
+                <div className="glass-inset rounded-lg p-3">
                   <p className="text-xs text-white/50 mb-1">Reject Rate</p>
                   <p className="text-lg font-semibold text-white">
                     {((extendedMiner.rejectedShares / (extendedMiner.acceptedShares + extendedMiner.rejectedShares)) * 100).toFixed(2)}%
                   </p>
                 </div>
-                <div className="bg-white/5 rounded-lg p-3">
+                <div className="glass-inset rounded-lg p-3">
                   <p className="text-xs text-white/50 mb-1">HW Errors</p>
                   <p className={clsx('text-lg font-semibold', extendedMiner.hwErrors > 0 ? 'text-red-400' : 'text-green-400')}>
                     {extendedMiner.hwErrors}
@@ -379,7 +379,7 @@ export default function MinerDetailPage() {
             </div>
 
             {/* Device Info */}
-            <div className="card">
+            <div className="card glass-frost glass-shine">
               <h3 className="text-lg font-semibold text-white mb-4">Device Information</h3>
               <dl className="grid grid-cols-2 gap-3 text-sm">
                 <div>
@@ -419,7 +419,7 @@ export default function MinerDetailPage() {
 
       {activeTab === 'hashboards' && (
         <div className="space-y-6">
-          <div className="card">
+          <div className="card glass-frost glass-shine">
             <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
               <Cpu className="w-5 h-5 text-primary-400" />
               Hashboard Status
@@ -428,11 +428,11 @@ export default function MinerDetailPage() {
           </div>
 
           {/* Chip Grid Preview */}
-          <div className="card">
+          <div className="card glass-frost glass-shine">
             <h3 className="text-lg font-semibold text-white mb-4">Chip Status Overview</h3>
             <div className="grid grid-cols-3 gap-4">
               {mockHashboards.map((board) => (
-                <div key={board.id} className="bg-white/5 rounded-lg p-4">
+                <div key={board.id} className="glass-inset rounded-lg p-4">
                   <div className="flex items-center justify-between mb-3">
                     <span className="font-medium text-white">Board {board.id}</span>
                     <span className="text-xs text-white/50">{board.chips.active}/{board.chips.total} chips</span>
@@ -460,25 +460,25 @@ export default function MinerDetailPage() {
       )}
 
       {activeTab === 'tuning' && (
-        <div className="card">
+        <div className="card glass-deep glass-shine">
           <h3 className="text-lg font-semibold text-white mb-4 flex items-center gap-2">
             <Settings className="w-5 h-5 text-primary-400" />
             Tuning Settings
           </h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div className="bg-white/5 rounded-lg p-4">
+            <div className="glass-inset rounded-lg p-4">
               <p className="text-xs text-white/50 mb-1">Frequency</p>
               <p className="text-xl font-semibold text-white">675 MHz</p>
             </div>
-            <div className="bg-white/5 rounded-lg p-4">
+            <div className="glass-inset rounded-lg p-4">
               <p className="text-xs text-white/50 mb-1">Voltage</p>
               <p className="text-xl font-semibold text-white">1350 mV</p>
             </div>
-            <div className="bg-white/5 rounded-lg p-4">
+            <div className="glass-inset rounded-lg p-4">
               <p className="text-xs text-white/50 mb-1">Fan Mode</p>
               <p className="text-xl font-semibold text-white">Auto</p>
             </div>
-            <div className="bg-white/5 rounded-lg p-4">
+            <div className="glass-inset rounded-lg p-4">
               <p className="text-xs text-white/50 mb-1">Power Limit</p>
               <p className="text-xl font-semibold text-white">3250 W</p>
             </div>
@@ -493,7 +493,7 @@ export default function MinerDetailPage() {
       )}
 
       {activeTab === 'logs' && (
-        <div className="card">
+        <div className="card glass-frost glass-shine">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-white flex items-center gap-2">
               <FileText className="w-5 h-5 text-primary-400" />

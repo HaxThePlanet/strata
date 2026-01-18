@@ -86,14 +86,14 @@ export default function AddMinerDialog({ onClose, onSuccess }: AddMinerDialogPro
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/70 backdrop-blur-md"
         onClick={onClose}
       />
 
       {/* Dialog */}
-      <div className="relative w-full max-w-lg mx-4 bg-gradient-to-b from-white/[0.08] to-white/[0.04] border border-white/10 rounded-2xl shadow-2xl">
+      <div className="relative w-full max-w-lg mx-4 glass-deep glass-shimmer rounded-2xl shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/[0.08] glass-shine">
           <h2 className="text-lg font-semibold text-white">Add Miner</h2>
           <button
             onClick={onClose}
@@ -114,7 +114,7 @@ export default function AddMinerDialog({ onClose, onSuccess }: AddMinerDialogPro
                 onClick={() => setMode('simulated')}
                 className={`flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
                   mode === 'simulated'
-                    ? 'bg-primary-500/20 text-primary-400 border border-primary-500/30'
+                    ? 'glass-accent-blue text-primary-400'
                     : 'bg-white/5 text-white/60 border border-white/10 hover:bg-white/10'
                 }`}
               >

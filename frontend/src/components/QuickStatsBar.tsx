@@ -43,7 +43,7 @@ const trendIcons = {
 
 export default function QuickStatsBar({ stats, connected = true, lastUpdate }: QuickStatsBarProps) {
   return (
-    <div className="glass rounded-xl p-3">
+    <div className="glass-deep glass-shimmer rounded-xl p-3">
       <div className="flex items-center justify-between">
         {/* Stats */}
         <div className="flex items-center divide-x divide-white/10">
@@ -81,8 +81,8 @@ export default function QuickStatsBar({ stats, connected = true, lastUpdate }: Q
         {/* Connection Status */}
         <div className="flex items-center gap-3 pl-4 border-l border-white/10">
           <div className={clsx(
-            'flex items-center gap-2 px-3 py-1.5 rounded-full text-sm',
-            connected ? 'bg-green-500/10 text-green-400' : 'bg-red-500/10 text-red-400'
+            'flex items-center gap-2 px-3 py-1.5 rounded-full text-sm border',
+            connected ? 'glass-accent-green text-green-400' : 'glass-accent-red text-red-400'
           )}>
             {connected ? <Wifi className="w-4 h-4" /> : <WifiOff className="w-4 h-4" />}
             <span>{connected ? 'Live' : 'Disconnected'}</span>
@@ -134,7 +134,7 @@ export function FleetSummaryBar({
   const offlinePercent = total > 0 ? (offline / total) * 100 : 0
 
   return (
-    <div className="glass rounded-xl p-4">
+    <div className="glass-frost glass-shimmer rounded-xl p-4">
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
@@ -163,7 +163,7 @@ export function FleetSummaryBar({
       </div>
 
       {/* Progress bar */}
-      <div className="h-2 rounded-full bg-white/10 overflow-hidden flex">
+      <div className="h-2 rounded-full bg-black/30 shadow-inner overflow-hidden flex">
         <div
           className="bg-green-500 transition-all duration-500"
           style={{ width: `${onlinePercent}%` }}

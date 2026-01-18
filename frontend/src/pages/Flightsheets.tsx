@@ -264,7 +264,7 @@ export default function FlightsheetsPage() {
               <div
                 key={fs.id}
                 className={clsx(
-                  'card p-0 overflow-hidden cursor-pointer transition-all duration-200',
+                  'card glass-frost glass-hover-glow p-0 overflow-hidden cursor-pointer transition-all duration-200',
                   selectedFlightsheet === fs.id
                     ? 'ring-2 ring-primary-500 bg-primary-500/5'
                     : 'hover:bg-white/5'
@@ -301,7 +301,7 @@ export default function FlightsheetsPage() {
                 </div>
 
                 {/* Config Details */}
-                <div className="grid grid-cols-3 divide-x divide-white/10 bg-white/[0.02]">
+                <div className="grid grid-cols-3 divide-x divide-white/10 glass-layered">
                   <div className="p-3">
                     <div className="flex items-center gap-2 text-xs text-white/50 mb-1">
                       <Cpu className="w-3 h-3" />
@@ -369,7 +369,7 @@ export default function FlightsheetsPage() {
             const onlinePercent = (group.status.online / total) * 100
 
             return (
-              <div key={group.id} className="card p-0 overflow-hidden">
+              <div key={group.id} className="card glass-frost glass-hover-glow p-0 overflow-hidden">
                 <div className="flex items-center">
                   {/* Color Strip */}
                   <div className="w-2 self-stretch" style={{ backgroundColor: group.color }} />

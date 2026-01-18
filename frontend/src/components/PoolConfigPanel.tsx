@@ -43,7 +43,7 @@ export default function PoolConfigPanel({ pools, onApply, readOnly = false }: Po
   const totalShares = localPools.reduce((sum, p) => sum + p.accepted + p.rejected + p.stale, 0)
 
   return (
-    <div className="card">
+    <div className="card glass-frost glass-shine">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <Server className="w-5 h-5 text-primary-400" />
@@ -70,9 +70,9 @@ export default function PoolConfigPanel({ pools, onApply, readOnly = false }: Po
             <div
               key={pool.id}
               className={clsx(
-                'rounded-lg border transition-all',
-                pool.status === 'active' ? 'border-green-500/30 bg-green-500/5' :
-                pool.status === 'dead' ? 'border-red-500/30 bg-red-500/5' :
+                'rounded-lg border transition-all glass-hover-glow',
+                pool.status === 'active' ? 'glass-accent-green' :
+                pool.status === 'dead' ? 'glass-accent-red' :
                 'border-white/10 bg-white/5'
               )}
             >

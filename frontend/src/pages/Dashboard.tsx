@@ -59,7 +59,7 @@ function StatCard({
   }
 
   return (
-    <div className={`${variantClasses[variant]} glow-hover p-4 sm:p-5`}>
+    <div className={`${variantClasses[variant]} glass-hover-glow glass-shimmer p-4 sm:p-5`}>
       <div className="flex items-center justify-between mb-2">
         <span className={`text-[10px] sm:text-xs font-medium uppercase tracking-wider ${labelColors[accentColor]}`}>
           {label}
@@ -82,7 +82,7 @@ function MinerStatusCard({ summary }: { summary: FleetSummary }) {
   const warning = summary.warning_miners
 
   return (
-    <div className="card card-mobile">
+    <div className="card card-mobile glass-frost glass-shine">
       <h3 className="text-base sm:text-lg font-medium text-white">
         Miner Status
       </h3>
@@ -116,7 +116,7 @@ function MinerStatusCard({ summary }: { summary: FleetSummary }) {
         </div>
       </div>
       <div className="mt-4">
-        <div className="h-2 overflow-hidden rounded-full bg-white/10">
+        <div className="h-2 overflow-hidden rounded-full bg-black/30 shadow-inner">
           <div className="flex h-full">
             <div
               className="bg-success transition-all duration-500 ease-out"
@@ -140,7 +140,7 @@ function MinerStatusCard({ summary }: { summary: FleetSummary }) {
 // Alerts Card with responsive design
 function AlertsCard({ counts, alerts }: { counts: AlertCounts | undefined; alerts: Alert[] }) {
   return (
-    <div className="card card-mobile">
+    <div className="card card-mobile glass-frost glass-shine">
       <div className="flex items-center justify-between flex-wrap gap-2">
         <h3 className="text-base sm:text-lg font-medium text-white">
           Active Alerts
@@ -206,7 +206,7 @@ function AlertsCard({ counts, alerts }: { counts: AlertCounts | undefined; alert
 // Sites Table with responsive design
 function SitesTable({ sites }: { sites: SiteMetricsSummary[] }) {
   return (
-    <div className="card card-mobile overflow-hidden">
+    <div className="card card-mobile glass-deep overflow-hidden">
       <h3 className="text-base sm:text-lg font-medium text-white mb-4">
         Sites Overview
       </h3>
@@ -426,7 +426,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         {/* Hashrate Chart */}
         {hashrateHistory.length > 0 && (
-          <div className="card card-mobile">
+          <div className="card card-mobile glass-frost glass-shine">
             <h3 className="text-base sm:text-lg font-medium text-white mb-4">
               Hashrate History (24h)
             </h3>
@@ -481,7 +481,7 @@ export default function Dashboard() {
         )}
 
         {/* Pool Statistics Bar Chart */}
-        <div className="card card-mobile">
+        <div className="card card-mobile glass-frost glass-shine">
           <h3 className="text-base sm:text-lg font-medium text-white mb-4">
             Pool Distribution
           </h3>

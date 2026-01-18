@@ -317,7 +317,7 @@ export default function WorkersPage() {
       />
 
       {/* Controls Bar */}
-      <div className="card p-4">
+      <div className="card glass-frost p-4">
         <div className="flex flex-col lg:flex-row gap-4">
           {/* Search */}
           <div className="flex-1 relative">
@@ -372,7 +372,7 @@ export default function WorkersPage() {
             </div>
 
             {/* View Toggle */}
-            <div className="flex items-center border border-white/10 rounded-lg overflow-hidden">
+            <div className="flex items-center border border-white/10 rounded-lg overflow-hidden glass-layered">
               <button
                 onClick={() => setViewMode('grid')}
                 className={clsx(
@@ -471,7 +471,7 @@ export default function WorkersPage() {
       )}
 
       {viewMode === 'list' && (
-        <div className="card overflow-hidden p-0">
+        <div className="card glass-deep overflow-hidden p-0">
           <div className="overflow-x-auto">
             <table className="table-glass">
               <thead>

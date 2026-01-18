@@ -82,9 +82,10 @@ export const CHART_COLORS = {
 export const CHART_TOOLTIP_STYLE = {
   contentStyle: {
     backgroundColor: 'rgba(28, 28, 30, 0.95)',
-    border: '1px solid rgba(255,255,255,0.1)',
+    border: '1px solid rgba(255,255,255,0.12)',
     borderRadius: '8px',
-    backdropFilter: 'blur(10px)',
+    backdropFilter: 'blur(20px)',
+    boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1)',
   },
   labelStyle: { color: 'rgba(255,255,255,0.7)' },
   itemStyle: { color: '#fff' },
@@ -167,7 +168,35 @@ export const ANIMATION_DURATION = {
   slower: 500,
 } as const
 
+// Glass effect preset combinations for each component type
+export const GLASS_EFFECTS = {
+  // Maximum depth for modals/dialogs
+  dialog: 'glass-deep glass-shimmer',
+  // Heavy frost for cards
+  card: 'glass-frost glass-shine',
+  // Interactive cards with hover
+  cardInteractive: 'glass-frost glass-hover-glow',
+  // Layered nested components
+  nested: 'glass-layered',
+  // Inset stat boxes
+  stat: 'glass-inset',
+  // Status-colored variants
+  accent: {
+    blue: 'glass-accent-blue',
+    green: 'glass-accent-green',
+    orange: 'glass-accent-orange',
+    red: 'glass-accent-red',
+  },
+  // Shimmer animation for important elements
+  shimmer: 'glass-shimmer',
+  // Glow on hover
+  hover: 'glass-hover-glow',
+  // Gradient divider
+  divider: 'glass-divider',
+} as const
+
 // Type exports for type safety
 export type StatusType = keyof typeof STATUS_COLORS
 export type AlertSeverity = keyof typeof ALERT_SEVERITY_COLORS
 export type Breakpoint = keyof typeof BREAKPOINTS
+export type GlassAccent = keyof typeof GLASS_EFFECTS.accent

@@ -8,7 +8,7 @@ import structlog
 
 from app.models.alert import Alert, AlertRule, AlertCondition, AlertSeverity, AlertStatus
 from app.models.miner import Miner, MinerStatus
-from app.core.redis import pubsub_client
+from app.core.redis import redis_client
 
 logger = structlog.get_logger()
 
@@ -58,7 +58,7 @@ class AlertService:
 
         # Publish alerts to real-time channel
         for alert in alerts_created:
-            await pubsub_client.publish(f"org:{miner.org_id}", {
+            await redis_client.publish(f"org:{miner.org_id}", {
                 "type": "alert",
                 "data": {
                     "id": alert.id,

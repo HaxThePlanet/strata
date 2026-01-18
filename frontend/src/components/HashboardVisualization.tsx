@@ -67,7 +67,7 @@ export default function HashboardVisualization({
           <div
             key={board.id}
             className={clsx(
-              'flex-1 rounded-lg border p-4 transition-all duration-200',
+              'flex-1 rounded-lg border p-4 transition-all duration-200 backdrop-blur-md glass-shine glass-hover-glow',
               config.bg,
               config.border,
               board.status === 'ok' && 'hover:border-green-500/50'
@@ -92,7 +92,7 @@ export default function HashboardVisualization({
               <>
                 {/* Temperature */}
                 <div className="grid grid-cols-2 gap-2 mb-3">
-                  <div className="bg-white/5 rounded p-2">
+                  <div className="glass-inset rounded p-2">
                     <p className="text-xs text-white/50 mb-1">PCB Temp</p>
                     <p className={clsx(
                       'text-lg font-semibold',
@@ -102,7 +102,7 @@ export default function HashboardVisualization({
                       {board.temperature}°C
                     </p>
                   </div>
-                  <div className="bg-white/5 rounded p-2">
+                  <div className="glass-inset rounded p-2">
                     <p className="text-xs text-white/50 mb-1">Chip Temp</p>
                     <p className={clsx(
                       'text-lg font-semibold',

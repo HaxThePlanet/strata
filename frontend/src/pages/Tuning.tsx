@@ -173,7 +173,7 @@ export default function TuningPage() {
               key={profile.id}
               onClick={() => setSelectedProfile(profile.id)}
               className={clsx(
-                'card p-4 cursor-pointer transition-all duration-200',
+                'card glass-frost glass-hover-glow p-4 cursor-pointer transition-all duration-200',
                 selectedProfile === profile.id
                   ? 'ring-2 ring-primary-500 bg-primary-500/10'
                   : 'hover:bg-white/5'
@@ -225,7 +225,7 @@ export default function TuningPage() {
           {activeProfile ? (
             <>
               {/* Profile Header */}
-              <div className="card">
+              <div className="card glass-deep glass-shine">
                 <div className="flex items-center justify-between mb-4">
                   <div>
                     <h2 className="text-xl font-bold text-white">{activeProfile.name}</h2>
@@ -252,7 +252,7 @@ export default function TuningPage() {
                 </div>
 
                 {/* Warning Banner */}
-                <div className="flex items-center gap-3 p-3 rounded-lg bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 mb-4">
+                <div className="flex items-center gap-3 p-3 rounded-lg glass-accent-orange text-yellow-400 mb-4">
                   <AlertTriangle className="w-5 h-5 flex-shrink-0" />
                   <p className="text-sm">
                     Modifying overclock settings can affect miner stability and hardware warranty.
@@ -449,10 +449,10 @@ export default function TuningPage() {
               </div>
 
               {/* Estimated Performance */}
-              <div className="card">
+              <div className="card glass-frost glass-shine">
                 <h3 className="text-lg font-medium text-white mb-4">Estimated Performance</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="bg-white/5 rounded-lg p-4 text-center">
+                  <div className="glass-inset rounded-lg p-4 text-center">
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <Activity className="w-5 h-5 text-green-400" />
                     </div>
@@ -477,7 +477,7 @@ export default function TuningPage() {
                     </div>
                   </div>
 
-                  <div className="bg-white/5 rounded-lg p-4 text-center">
+                  <div className="glass-inset rounded-lg p-4 text-center">
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <Zap className="w-5 h-5 text-yellow-400" />
                     </div>
@@ -502,7 +502,7 @@ export default function TuningPage() {
                     </div>
                   </div>
 
-                  <div className="bg-white/5 rounded-lg p-4 text-center">
+                  <div className="glass-inset rounded-lg p-4 text-center">
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <Gauge className="w-5 h-5 text-cyan-400" />
                     </div>
@@ -527,7 +527,7 @@ export default function TuningPage() {
                     </div>
                   </div>
 
-                  <div className="bg-white/5 rounded-lg p-4 text-center">
+                  <div className="glass-inset rounded-lg p-4 text-center">
                     <div className="flex items-center justify-center gap-2 mb-2">
                       <Clock className="w-5 h-5 text-purple-400" />
                     </div>
@@ -541,7 +541,7 @@ export default function TuningPage() {
               </div>
 
               {/* Hashboard Tuning (Advanced) */}
-              <div className="card">
+              <div className="card glass-frost glass-shine">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-medium text-white flex items-center gap-2">
                     <Cpu className="w-5 h-5 text-primary-400" />
@@ -553,7 +553,7 @@ export default function TuningPage() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {[1, 2, 3].map((board) => (
-                    <div key={board} className="bg-white/5 rounded-lg p-4 border border-white/10">
+                    <div key={board} className="glass-inset rounded-lg p-4 border border-white/10">
                       <div className="flex items-center justify-between mb-3">
                         <span className="font-medium text-white">Board {board}</span>
                         <span className="badge badge-success">

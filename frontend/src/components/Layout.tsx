@@ -129,7 +129,7 @@ function NavSection({
               className={clsx(
                 'flex items-center gap-3 px-3 py-2.5 rounded-r-lg mb-0.5 transition-all duration-200 touch-target',
                 isActive
-                  ? 'nav-active text-white pl-2'
+                  ? 'glass-accent-blue text-white pl-2 rounded-lg'
                   : 'text-white/60 hover:bg-white/5 hover:text-white'
               )}
             >
@@ -193,7 +193,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         className={clsx(
           'fixed inset-y-0 left-0 z-50 w-64 flex flex-col',
           'transform transition-transform duration-300 ease-out lg:translate-x-0',
-          'glass-solid bg-gradient-to-b from-white/[0.08] to-transparent',
+          'glass-frost glass-shimmer bg-gradient-to-b from-white/[0.08] to-transparent',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
@@ -272,7 +272,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* User Profile */}
-        <div className="flex-shrink-0 p-4 border-t border-white/10 bg-surface-900/80 backdrop-blur-sm">
+        <div className="flex-shrink-0 p-4 border-t border-white/10 glass-layered">
           <div className="flex items-center gap-3 mb-3 px-2">
             <div className="h-10 w-10 rounded-full bg-primary-600 flex items-center justify-center text-white font-medium flex-shrink-0">
               {user?.email?.charAt(0).toUpperCase()}
@@ -297,7 +297,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* Main content */}
       <div className="lg:pl-64 min-h-screen flex flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 h-16 glass border-b border-white/10 flex items-center px-4 lg:px-8 flex-shrink-0">
+        <header className="sticky top-0 z-30 h-16 glass-deep glass-shine border-b border-white/10 flex items-center px-4 lg:px-8 flex-shrink-0">
           <button
             className="lg:hidden p-2 -ml-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition-colors touch-target"
             onClick={() => setSidebarOpen(true)}

@@ -255,7 +255,7 @@ export default function MinersPage() {
       </div>
 
       {/* Filters */}
-      <div className="card card-mobile mb-4 sm:mb-6">
+      <div className="card card-mobile glass-frost glass-shine mb-4 sm:mb-6">
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
@@ -320,7 +320,7 @@ export default function MinersPage() {
       )}
 
       {/* Mobile card view */}
-      <div className="md:hidden card card-flush overflow-hidden">
+      <div className="md:hidden card card-flush glass-frost overflow-hidden">
         {filteredMiners?.map((miner) => (
           <MinerCard
             key={miner.id}
@@ -339,7 +339,7 @@ export default function MinersPage() {
       </div>
 
       {/* Desktop table view */}
-      <div className="hidden md:block card overflow-hidden p-0">
+      <div className="hidden md:block card glass-deep overflow-hidden p-0">
         <div className="overflow-x-auto">
           <table className="table-glass">
             <thead>

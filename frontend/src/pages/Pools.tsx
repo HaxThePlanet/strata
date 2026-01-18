@@ -214,9 +214,9 @@ export default function PoolsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="card p-4">
+        <div className="card glass-frost glass-hover-glow p-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-green-500/10">
+            <div className="p-2 rounded-lg glass-accent-green">
               <Server className="w-5 h-5 text-green-400" />
             </div>
             <div>
@@ -225,9 +225,9 @@ export default function PoolsPage() {
             </div>
           </div>
         </div>
-        <div className="card p-4">
+        <div className="card glass-frost glass-hover-glow p-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-blue-500/10">
+            <div className="p-2 rounded-lg glass-accent-blue">
               <Activity className="w-5 h-5 text-blue-400" />
             </div>
             <div>
@@ -236,7 +236,7 @@ export default function PoolsPage() {
             </div>
           </div>
         </div>
-        <div className="card p-4">
+        <div className="card glass-frost glass-hover-glow p-4">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-purple-500/10">
               <Users className="w-5 h-5 text-purple-400" />
@@ -247,9 +247,9 @@ export default function PoolsPage() {
             </div>
           </div>
         </div>
-        <div className="card p-4">
+        <div className="card glass-frost glass-hover-glow p-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-lg bg-yellow-500/10">
+            <div className="p-2 rounded-lg glass-accent-orange">
               <TrendingUp className="w-5 h-5 text-yellow-400" />
             </div>
             <div>
@@ -313,7 +313,7 @@ export default function PoolsPage() {
               <div
                 key={pool.id}
                 className={clsx(
-                  'card p-0 overflow-hidden',
+                  'card glass-deep glass-hover-glow p-0 overflow-hidden',
                   pool.status === 'active' && 'border-green-500/30',
                   pool.status === 'dead' && 'border-red-500/30 opacity-60'
                 )}
@@ -501,8 +501,8 @@ export default function PoolsPage() {
 
       {/* Add Pool Modal Placeholder */}
       {showAddPool && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">
-          <div className="card max-w-lg w-full mx-4">
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-50">
+          <div className="card glass-deep glass-shimmer max-w-lg w-full mx-4">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold text-white">Add New Pool</h2>
               <button

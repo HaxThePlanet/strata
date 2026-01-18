@@ -135,7 +135,7 @@ export default function AnalyticsPage() {
 
       {/* Summary Stats */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="card p-4">
+        <div className="card glass-frost glass-shimmer glass-hover-glow p-4">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs text-white/50 uppercase tracking-wide">Avg Hashrate</p>
@@ -146,13 +146,13 @@ export default function AnalyticsPage() {
                 <span className="text-xs text-white/40">vs last period</span>
               </div>
             </div>
-            <div className="p-2 rounded-lg bg-green-500/10">
+            <div className="p-2 rounded-lg glass-accent-green">
               <Activity className="w-5 h-5 text-green-400" />
             </div>
           </div>
         </div>
 
-        <div className="card p-4">
+        <div className="card glass-frost glass-shimmer glass-hover-glow p-4">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs text-white/50 uppercase tracking-wide">Avg Temperature</p>
@@ -163,13 +163,13 @@ export default function AnalyticsPage() {
                 <span className="text-xs text-white/40">vs last period</span>
               </div>
             </div>
-            <div className="p-2 rounded-lg bg-blue-500/10">
+            <div className="p-2 rounded-lg glass-accent-blue">
               <Thermometer className="w-5 h-5 text-blue-400" />
             </div>
           </div>
         </div>
 
-        <div className="card p-4">
+        <div className="card glass-frost glass-shimmer glass-hover-glow p-4">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs text-white/50 uppercase tracking-wide">Power Consumed</p>
@@ -180,13 +180,13 @@ export default function AnalyticsPage() {
                 <span className="text-xs text-white/40">vs last period</span>
               </div>
             </div>
-            <div className="p-2 rounded-lg bg-yellow-500/10">
+            <div className="p-2 rounded-lg glass-accent-orange">
               <Zap className="w-5 h-5 text-yellow-400" />
             </div>
           </div>
         </div>
 
-        <div className="card p-4">
+        <div className="card glass-frost glass-shimmer glass-hover-glow p-4">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-xs text-white/50 uppercase tracking-wide">Est. Revenue</p>
@@ -207,7 +207,7 @@ export default function AnalyticsPage() {
       {/* Main Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Hashrate Chart */}
-        <div className="card">
+        <div className="card glass-deep glass-shine">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-medium text-white flex items-center gap-2">
               <LineChartIcon className="w-5 h-5 text-green-400" />
@@ -252,7 +252,7 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Temperature Chart */}
-        <div className="card">
+        <div className="card glass-deep glass-shine">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-medium text-white flex items-center gap-2">
               <Thermometer className="w-5 h-5 text-blue-400" />
@@ -286,7 +286,7 @@ export default function AnalyticsPage() {
       {/* Second Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Power & Cost */}
-        <div className="card lg:col-span-2">
+        <div className="card glass-deep glass-shine lg:col-span-2">
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-medium text-white flex items-center gap-2">
               <Zap className="w-5 h-5 text-yellow-400" />
@@ -337,7 +337,7 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Pool Distribution */}
-        <div className="card">
+        <div className="card glass-deep glass-shine">
           <h3 className="text-lg font-medium text-white mb-4 flex items-center gap-2">
             <PieChart className="w-5 h-5 text-primary-400" />
             Pool Distribution
@@ -370,7 +370,7 @@ export default function AnalyticsPage() {
       {/* Third Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Efficiency */}
-        <div className="card">
+        <div className="card glass-deep glass-shine">
           <h3 className="text-lg font-medium text-white mb-4 flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-cyan-400" />
             Weekly Efficiency
@@ -390,7 +390,7 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Manufacturer Breakdown */}
-        <div className="card">
+        <div className="card glass-deep glass-shine">
           <h3 className="text-lg font-medium text-white mb-4 flex items-center gap-2">
             <PieChart className="w-5 h-5 text-blue-400" />
             Manufacturer Breakdown
@@ -419,7 +419,7 @@ export default function AnalyticsPage() {
         </div>
 
         {/* Uptime */}
-        <div className="card">
+        <div className="card glass-deep glass-shine">
           <h3 className="text-lg font-medium text-white mb-4 flex items-center gap-2">
             <Clock className="w-5 h-5 text-green-400" />
             Weekly Uptime
@@ -439,7 +439,7 @@ export default function AnalyticsPage() {
       </div>
 
       {/* Revenue Chart */}
-      <div className="card">
+      <div className="card glass-deep glass-shine">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-medium text-white flex items-center gap-2">
             <DollarSign className="w-5 h-5 text-green-400" />
