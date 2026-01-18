@@ -1,0 +1,30 @@
+<svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hexStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="strataTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#93c5fd"/>
+    </linearGradient>
+    <linearGradient id="strataMid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="strataBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <clipPath id="hexClip">
+      <path d="M32 4 L56 18 L56 46 L32 60 L8 46 L8 18 Z"/>
+    </clipPath>
+  </defs>
+  <path d="M32 4 L56 18 L56 46 L32 60 L8 46 L8 18 Z" fill="none" stroke="url(#hexStroke)" stroke-width="2.5"/>
+  <g clip-path="url(#hexClip)">
+    <rect x="16" y="18" width="32" height="6" rx="1.5" fill="url(#strataTop)" opacity="0.9"/>
+    <rect x="14" y="29" width="36" height="6" rx="1.5" fill="url(#strataMid)" opacity="0.95"/>
+    <rect x="16" y="40" width="32" height="6" rx="1.5" fill="url(#strataBottom)" opacity="0.9"/>
+  </g>
+</svg>

@@ -44,7 +44,7 @@ export default function AddMinerDialog({ onClose, onSuccess }: AddMinerDialogPro
   const createMutation = useMutation({
     mutationFn: (data: {
       site_id: string
-      manufacturer: string
+      manufacturer: Manufacturer
       model: string
       ip_address?: string
       hostname?: string

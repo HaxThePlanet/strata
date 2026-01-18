@@ -12,6 +12,7 @@ A cloud-based SaaS platform for managing large-scale ASIC mining operations (100
 - **Alerting System**: Customizable rules with multi-channel notifications
 - **Multi-Tenancy**: Organization-based isolation with role-based access
 - **Power Management**: Curtailment scheduling and demand response
+- **Modern Dashboard UI**: 8-card stat layout with expanded 19-item sidebar navigation, dark glass-morphism theme, and pool distribution charts
 
 ## Architecture
 

@@ -11,6 +11,11 @@ import AgentsPage from './pages/Agents'
 import AlertsPage from './pages/Alerts'
 import SettingsPage from './pages/Settings'
 import PlaceholderPage from './pages/Placeholder'
+import WorkersPage from './pages/Workers'
+import PoolsPage from './pages/Pools'
+import FlightsheetsPage from './pages/Flightsheets'
+import AnalyticsPage from './pages/Analytics'
+import TuningPage from './pages/Tuning'
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const isAuthenticated = useAuthStore((state) => state.isAuthenticated)
@@ -43,12 +48,15 @@ function App() {
                 <Route path="/agents" element={<AgentsPage />} />
                 <Route path="/alerts" element={<AlertsPage />} />
                 <Route path="/settings" element={<SettingsPage />} />
-                {/* New placeholder routes */}
-                <Route path="/workers" element={<PlaceholderPage />} />
+                {/* New dashboard routes */}
+                <Route path="/workers" element={<WorkersPage />} />
+                <Route path="/pools" element={<PoolsPage />} />
+                <Route path="/flightsheets" element={<FlightsheetsPage />} />
+                <Route path="/analytics" element={<AnalyticsPage />} />
+                <Route path="/tuning" element={<TuningPage />} />
+                {/* Placeholder routes */}
                 <Route path="/issues" element={<PlaceholderPage />} />
                 <Route path="/security" element={<PlaceholderPage />} />
-                <Route path="/pickaxe" element={<PlaceholderPage />} />
-                <Route path="/pools" element={<PlaceholderPage />} />
                 <Route path="/earnings" element={<PlaceholderPage />} />
                 <Route path="/assets" element={<PlaceholderPage />} />
                 <Route path="/inventory" element={<PlaceholderPage />} />

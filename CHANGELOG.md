@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+#### Frontend - Dashboard UI Update
+- **8-Card Dashboard Layout**: Redesigned dashboard with 2 rows of 4 stat cards for key metrics
+- **Expanded Sidebar Navigation**: 19 navigation items organized into logical sections (Overview, Fleet, Operations, Analytics, Configuration, Support)
+- **Action Buttons**: "Add Miner" and "Add Client" buttons in the sidebar for quick access
+- **SUPPORT Section**: New navigation section with Guides and Supported Miners pages
+- **InfoTooltip Component**: Hover tooltips on stat cards explaining each metric
+- **Green Chart Color Scheme**: Updated charts to use green color palette matching mining dashboard aesthetics
+- **Pool Distribution Bar Chart**: Visual breakdown of hashrate distribution across mining pools
+- **Placeholder Pages**: Scaffold pages for all new navigation items (Clients, Pools, Workers, Logs, Energy, Earnings, Alerts Config, Firmware, Settings, Guides, Supported Miners)
+- **Active Navigation State**: Left-border highlight for currently active navigation item
+- **Dark Glass-Morphism Theme**: Modern dark theme with backdrop blur effects throughout the UI
+
 ### Planned
 - Metrics caching layer for real-time dashboard performance
 - Per-client WebSocket channel subscriptions

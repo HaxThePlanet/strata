@@ -4,7 +4,7 @@ import { useAuthStore } from '../store/auth'
 import { useWebSocketStore } from '../store/websocket'
 import type { WSMessage, WSMetricsUpdate, WSMinerStatusChange, WSAlertCreated, WSAlertResolved } from '../types/websocket'
 
-const WS_BASE_URL = import.meta.env.VITE_WS_URL || `ws://${window.location.host}`
+const WS_BASE_URL = (import.meta as unknown as { env: Record<string, string> }).env.VITE_WS_URL || `ws://${window.location.host}`
 const RECONNECT_DELAYS = [1000, 2000, 5000, 10000, 30000] // Exponential backoff
 const PING_INTERVAL = 30000 // 30 seconds
 const PONG_TIMEOUT = 10000 // 10 seconds to receive pong
@@ -119,14 +119,14 @@ export function useWebSocket() {
     queryClient.invalidateQueries({ queryKey: ['dashboard'] })
   }, [queryClient])
 
-  const handleAlertCreated = useCallback((message: WSAlertCreated) => {
+  const handleAlertCreated = useCallback((_message: WSAlertCreated) => {
     // Invalidate alerts to refresh the list
     queryClient.invalidateQueries({ queryKey: ['alerts'] })
     queryClient.invalidateQueries({ queryKey: ['alertCounts'] })
     queryClient.invalidateQueries({ queryKey: ['dashboard'] })
   }, [queryClient])
 
-  const handleAlertResolved = useCallback((message: WSAlertResolved) => {
+  const handleAlertResolved = useCallback((_message: WSAlertResolved) => {
     queryClient.invalidateQueries({ queryKey: ['alerts'] })
     queryClient.invalidateQueries({ queryKey: ['alertCounts'] })
     queryClient.invalidateQueries({ queryKey: ['dashboard'] })
@@ -178,7 +178,7 @@ export function useWebSocket() {
       setError('Connection error')
     }
 
-    ws.onclose = (event) => {
+    ws.onclose = (_event) => {
       clearTimers()
 
       if (!isAuthenticated) {

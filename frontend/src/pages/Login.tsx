@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuthStore } from '../store/auth'
-import { Cpu, AlertCircle, Loader2 } from 'lucide-react'
+import { AlertCircle, Loader2 } from 'lucide-react'
 import { Mail, Lock } from 'lucide-react'
 import FloatingInput from '../components/FloatingInput'
+import StrataLogo from '../components/StrataLogo'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -66,7 +67,7 @@ export default function LoginPage() {
                   border: '1px solid rgba(255,255,255,0.1)',
                 }}
               >
-                <Cpu className="h-10 w-10 text-blue-400" />
+                <StrataLogo size={80} variant="login" showGlow />
               </div>
             </div>
             <h1 className="text-2xl font-semibold tracking-tight text-white">Strata</h1>

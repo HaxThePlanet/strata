@@ -53,8 +53,13 @@ Items identified in the codebase that need implementation:
 - [ ] GraphQL API (experimental)
 
 ### Frontend
-- [ ] Dark mode theme
-- [ ] Dashboard layout customization
+- [x] Dark mode theme *(Implemented with dark glass-morphism design)*
+- [x] Dashboard layout customization *(8-card layout with 2 rows of 4 cards)*
+- [x] WorkerCard component *(Advanced miner card with metrics grid, hashboard viz, quick actions)*
+- [x] Expanded sidebar navigation *(19-item navigation with organized sections)*
+- [x] InfoTooltip component *(Hover explanations for dashboard stats)*
+- [x] Pool distribution chart *(Bar chart visualization)*
+- [x] Active navigation state *(Left-border highlight for current page)*
 - [ ] Export dashboard as PDF
 - [ ] Keyboard shortcuts
 

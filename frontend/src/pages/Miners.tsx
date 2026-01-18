@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { minersApi, Miner } from '../api/client'
 import { useWebSocketStore } from '../store/websocket'
+import { STATUS_COLORS } from '../theme/constants'
 import {
   Search,
   RotateCw,
@@ -11,6 +12,8 @@ import {
   XCircle,
   AlertTriangle,
   Plus,
+  Filter,
+  ChevronRight,
 } from 'lucide-react'
 import AddMinerDialog from '../components/AddMinerDialog'
 import clsx from 'clsx'
@@ -20,13 +23,116 @@ interface MinerWithMeta extends Miner {
   _statusChanged?: number
 }
 
-const statusColors = {
-  online: { badge: 'badge-success', icon: CheckCircle },
-  offline: { badge: 'badge-danger', icon: XCircle },
-  warning: { badge: 'badge-warning', icon: AlertTriangle },
-  error: { badge: 'badge-danger', icon: XCircle },
-  rebooting: { badge: 'badge-info', icon: RotateCw },
-  updating: { badge: 'badge-purple', icon: RotateCw },
+const statusIcons = {
+  online: CheckCircle,
+  offline: XCircle,
+  warning: AlertTriangle,
+  error: XCircle,
+  rebooting: RotateCw,
+  updating: RotateCw,
+}
+
+// Loading skeleton
+function MinersSkeleton() {
+  return (
+    <div className="animate-fade-in">
+      <div className="flex justify-between items-center mb-6">
+        <div>
+          <div className="h-8 w-32 skeleton-text mb-2" />
+          <div className="h-4 w-48 skeleton-text-sm" />
+        </div>
+        <div className="h-10 w-28 skeleton rounded-lg" />
+      </div>
+      <div className="card mb-6">
+        <div className="h-10 skeleton rounded-lg" />
+      </div>
+      <div className="card p-0">
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="p-4 border-b border-white/5 last:border-0">
+            <div className="flex items-center gap-4">
+              <div className="h-5 w-5 skeleton rounded" />
+              <div className="flex-1">
+                <div className="h-4 w-32 skeleton-text mb-2" />
+                <div className="h-3 w-24 skeleton-text-sm" />
+              </div>
+              <div className="h-6 w-16 skeleton rounded-full" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// Mobile card view for a single miner
+function MinerCard({
+  miner,
+  isSelected,
+  isHighlighted,
+  onSelect,
+  onReboot,
+}: {
+  miner: Miner
+  isSelected: boolean
+  isHighlighted: boolean
+  onSelect: () => void
+  onReboot: () => void
+}) {
+  const statusConfig = STATUS_COLORS[miner.status as keyof typeof STATUS_COLORS] || STATUS_COLORS.offline
+  const StatusIcon = statusIcons[miner.status as keyof typeof statusIcons] || XCircle
+
+  return (
+    <div
+      className={clsx(
+        'p-4 border-b border-white/5 last:border-0 transition-all duration-300',
+        isHighlighted && 'animate-highlight'
+      )}
+    >
+      <div className="flex items-start gap-3">
+        <input
+          type="checkbox"
+          checked={isSelected}
+          onChange={onSelect}
+          className="checkbox mt-1 flex-shrink-0"
+        />
+        <Link to={`/miners/${miner.id}`} className="flex-1 min-w-0">
+          <div className="flex items-center justify-between mb-2">
+            <span className="font-medium text-primary-400 hover:text-primary-300 truncate">
+              {miner.ip_address}
+            </span>
+            <span className={clsx('badge', statusConfig.badge)}>
+              <StatusIcon className={clsx('h-3 w-3', miner.status === 'rebooting' && 'animate-spin')} />
+              {miner.status}
+            </span>
+          </div>
+          {miner.hostname && (
+            <p className="text-sm text-white/50 truncate mb-2">{miner.hostname}</p>
+          )}
+          <div className="flex items-center justify-between text-sm">
+            <div className="text-white/60">
+              {miner.model || 'Unknown'} {miner.manufacturer && `- ${miner.manufacturer}`}
+            </div>
+            <ChevronRight className="h-4 w-4 text-white/30 flex-shrink-0" />
+          </div>
+          <div className="text-xs text-white/40 mt-1">
+            Last seen: {miner.last_seen ? new Date(miner.last_seen).toLocaleString() : 'Never'}
+          </div>
+        </Link>
+      </div>
+      <div className="flex justify-end mt-3 pt-3 border-t border-white/5">
+        <button
+          onClick={(e) => {
+            e.preventDefault()
+            onReboot()
+          }}
+          className="btn btn-sm btn-ghost text-white/60 hover:text-white"
+        >
+          <RotateCw className="h-4 w-4" />
+          Reboot
+        </button>
+      </div>
+    </div>
+  )
 }
 
 export default function MinersPage() {
@@ -36,6 +142,7 @@ export default function MinersPage() {
   const [selectedMiners, setSelectedMiners] = useState<string[]>([])
   const [highlightedRows, setHighlightedRows] = useState<Set<string>>(new Set())
   const [showAddDialog, setShowAddDialog] = useState(false)
+  const [showMobileFilters, setShowMobileFilters] = useState(false)
   const previousMinersRef = useRef<MinerWithMeta[] | null>(null)
 
   const wsStatus = useWebSocketStore((state) => state.status)
@@ -67,7 +174,6 @@ export default function MinersPage() {
 
     if (changedIds.size > 0) {
       setHighlightedRows((prev) => new Set([...prev, ...changedIds]))
-      // Clear highlights after animation
       setTimeout(() => {
         setHighlightedRows((prev) => {
           const next = new Set(prev)
@@ -117,43 +223,40 @@ export default function MinersPage() {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500" />
-      </div>
-    )
+    return <MinersSkeleton />
   }
 
   return (
-    <div>
-      <div className="mb-8 flex items-center justify-between">
+    <div className="animate-fade-in">
+      {/* Header */}
+      <div className="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Miners</h1>
-          <p className="text-white/60">Manage your mining fleet</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-white">Miners</h1>
+          <p className="text-sm sm:text-base text-white/60">Manage your mining fleet</p>
         </div>
         <div className="flex gap-2">
           {selectedMiners.length > 0 && (
             <button
               onClick={() => bulkRebootMutation.mutate(selectedMiners)}
-              className="btn btn-secondary flex items-center gap-2"
+              className="btn btn-secondary btn-sm sm:btn-md"
             >
               <RotateCw className="h-4 w-4" />
-              Reboot Selected ({selectedMiners.length})
+              <span className="hidden sm:inline">Reboot</span> ({selectedMiners.length})
             </button>
           )}
           <button
             onClick={() => setShowAddDialog(true)}
-            className="btn btn-primary flex items-center gap-2"
+            className="btn btn-primary btn-sm sm:btn-md"
           >
             <Plus className="h-4 w-4" />
-            Add Miner
+            <span className="hidden sm:inline">Add Miner</span>
           </button>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="card mb-6">
-        <div className="flex flex-col sm:flex-row gap-4">
+      <div className="card card-mobile mb-4 sm:mb-6">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/40" />
             <input
@@ -164,10 +267,11 @@ export default function MinersPage() {
               className="input pl-10"
             />
           </div>
+          {/* Desktop filter */}
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="input w-auto"
+            className="select w-full sm:w-auto hidden sm:block"
           >
             <option value="">All Status</option>
             <option value="online">Online</option>
@@ -175,11 +279,67 @@ export default function MinersPage() {
             <option value="warning">Warning</option>
             <option value="error">Error</option>
           </select>
+          {/* Mobile filter button */}
+          <button
+            onClick={() => setShowMobileFilters(!showMobileFilters)}
+            className="btn btn-secondary sm:hidden"
+          >
+            <Filter className="h-4 w-4" />
+            Filter
+            {statusFilter && <span className="badge badge-primary badge-sm ml-1">1</span>}
+          </button>
         </div>
+        {/* Mobile filter dropdown */}
+        {showMobileFilters && (
+          <div className="mt-3 pt-3 border-t border-white/10 sm:hidden">
+            <label className="label">Status</label>
+            <select
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value)
+                setShowMobileFilters(false)
+              }}
+              className="select w-full"
+            >
+              <option value="">All Status</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+              <option value="warning">Warning</option>
+              <option value="error">Error</option>
+            </select>
+          </div>
+        )}
       </div>
 
-      {/* Miners table */}
-      <div className="card overflow-hidden p-0">
+      {/* Results count */}
+      {filteredMiners && (
+        <div className="text-sm text-white/50 mb-3">
+          {filteredMiners.length} miner{filteredMiners.length !== 1 ? 's' : ''} found
+          {statusFilter && ` (filtered by ${statusFilter})`}
+        </div>
+      )}
+
+      {/* Mobile card view */}
+      <div className="md:hidden card card-flush overflow-hidden">
+        {filteredMiners?.map((miner) => (
+          <MinerCard
+            key={miner.id}
+            miner={miner}
+            isSelected={selectedMiners.includes(miner.id)}
+            isHighlighted={highlightedRows.has(miner.id)}
+            onSelect={() => toggleSelect(miner.id)}
+            onReboot={() => rebootMutation.mutate(miner.id)}
+          />
+        ))}
+        {(!filteredMiners || filteredMiners.length === 0) && (
+          <div className="p-8 text-center text-white/50">
+            No miners found
+          </div>
+        )}
+      </div>
+
+      {/* Desktop table view */}
+      <div className="hidden md:block card overflow-hidden p-0">
         <div className="overflow-x-auto">
           <table className="table-glass">
             <thead>
@@ -189,7 +349,7 @@ export default function MinersPage() {
                     type="checkbox"
                     checked={selectedMiners.length === filteredMiners?.length && filteredMiners?.length > 0}
                     onChange={toggleSelectAll}
-                    className="rounded bg-white/10 border-white/20"
+                    className="checkbox"
                   />
                 </th>
                 <th>IP Address</th>
@@ -203,22 +363,20 @@ export default function MinersPage() {
             </thead>
             <tbody>
               {filteredMiners?.map((miner) => {
-                const status = statusColors[miner.status] || statusColors.offline
-                const StatusIcon = status.icon
+                const statusConfig = STATUS_COLORS[miner.status as keyof typeof STATUS_COLORS] || STATUS_COLORS.offline
+                const StatusIcon = statusIcons[miner.status as keyof typeof statusIcons] || XCircle
                 const isHighlighted = highlightedRows.has(miner.id)
                 return (
                   <tr
                     key={miner.id}
-                    className={clsx(
-                      isHighlighted && 'animate-highlight'
-                    )}
+                    className={clsx(isHighlighted && 'animate-highlight')}
                   >
                     <td>
                       <input
                         type="checkbox"
                         checked={selectedMiners.includes(miner.id)}
                         onChange={() => toggleSelect(miner.id)}
-                        className="rounded bg-white/10 border-white/20"
+                        className="checkbox"
                       />
                     </td>
                     <td>
@@ -241,12 +399,7 @@ export default function MinersPage() {
                     <td className="text-white/60">--</td>
                     <td className="text-white/60">--</td>
                     <td>
-                      <span
-                        className={clsx(
-                          'badge transition-all duration-300',
-                          status.badge
-                        )}
-                      >
+                      <span className={clsx('badge transition-all duration-300', statusConfig.badge)}>
                         <StatusIcon className={clsx('h-3 w-3', miner.status === 'rebooting' && 'animate-spin')} />
                         {miner.status}
                       </span>
@@ -257,15 +410,15 @@ export default function MinersPage() {
                         : 'Never'}
                     </td>
                     <td>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-1">
                         <button
                           onClick={() => rebootMutation.mutate(miner.id)}
-                          className="p-2 text-white/40 hover:text-white rounded-lg hover:bg-white/10 transition-colors"
+                          className="btn btn-icon btn-ghost text-white/40 hover:text-white"
                           title="Reboot"
                         >
                           <RotateCw className="h-4 w-4" />
                         </button>
-                        <button className="p-2 text-white/40 hover:text-white rounded-lg hover:bg-white/10 transition-colors">
+                        <button className="btn btn-icon btn-ghost text-white/40 hover:text-white">
                           <MoreVertical className="h-4 w-4" />
                         </button>
                       </div>
