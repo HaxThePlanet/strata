@@ -1,0 +1,123 @@
+version: '3.8'
+
+services:
+  # PostgreSQL database
+  postgres:
+    image: postgres:16-alpine
+    container_name: strata-postgres
+    environment:
+      POSTGRES_USER: strata
+      POSTGRES_PASSWORD: strata
+      POSTGRES_DB: strata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strata"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # TimescaleDB for metrics
+  timescale:
+    image: timescale/timescaledb:latest-pg16
+    container_name: strata-timescale
+    environment:
+      POSTGRES_USER: strata
+      POSTGRES_PASSWORD: strata
+      POSTGRES_DB: strata_metrics
+    volumes:
+      - timescale_data:/var/lib/postgresql/data
+      - ./init-timescale.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strata"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for caching and pub/sub
+  redis:
+    image: redis:7-alpine
+    container_name: strata-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: strata-backend
+    environment:
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+      - POSTGRES_USER=strata
+      - POSTGRES_PASSWORD=strata
+      - POSTGRES_DB=strata
+      - TIMESCALE_HOST=timescale
+      - TIMESCALE_PORT=5432
+      - TIMESCALE_USER=strata
+      - TIMESCALE_PASSWORD=strata
+      - TIMESCALE_DB=strata_metrics
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - SECRET_KEY=change-me-in-production-use-openssl-rand-hex-32
+      - DEBUG=true
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      timescale:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: strata-frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+
+  # Agent (for local development/testing)
+  agent:
+    build:
+      context: ./agent
+      dockerfile: Dockerfile
+    container_name: strata-agent
+    environment:
+      - AGENT_API_KEY=your-agent-api-key-here
+      - AGENT_CLOUD_URL=http://backend:8000
+      - AGENT_SCAN_ENABLED=false
+      - AGENT_LOG_LEVEL=DEBUG
+    depends_on:
+      - backend
+    network_mode: host  # Needed to scan local network
+    profiles:
+      - agent  # Only start with --profile agent
+
+volumes:
+  postgres_data:
+  timescale_data:
+  redis_data:

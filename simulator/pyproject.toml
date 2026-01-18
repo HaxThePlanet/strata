@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miner-simulator"
+version = "0.1.0"
+description = "ASIC miner simulator for testing mining management platforms"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "asyncio>=3.4",
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "structlog>=23.0",
+    "pycryptodome>=3.19",  # For BTMiner AES encryption
+    "aiohttp>=3.9",        # For web control API
+    "uvloop>=0.19",        # Fast event loop
+    "click>=8.1",          # CLI
+    "rich>=13.0",          # Pretty console output
+    "numpy>=1.26",         # Realistic metric generation
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.1",
+    "black>=23.0",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+miner-sim = "simulator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]

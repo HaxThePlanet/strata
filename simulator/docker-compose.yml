@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Single miner simulator
+  miner-single:
+    build: .
+    command: >
+      miner-sim single
+      --type antminer_s19_pro
+      --ip 0.0.0.0
+      --port 4028
+      --pool stratum+tcp://pool.example.com:3333
+      --worker demo.001
+    ports:
+      - "4028:4028"
+    profiles:
+      - single
+
+  # Fleet simulator (10 miners)
+  miner-fleet:
+    build: .
+    command: >
+      miner-sim fleet
+      --count 10
+      --base-ip 172.20.0
+      --start-ip 10
+      --control-port 8080
+      --pool stratum+tcp://pool.example.com:3333
+      --worker demo
+    ports:
+      - "8080:8080"
+      - "4028-4037:4028-4037"
+    networks:
+      miner-net:
+        ipv4_address: 172.20.0.2
+    profiles:
+      - fleet
+
+  # Demo fleet with mixed miner types
+  miner-demo:
+    build: .
+    command: miner-sim demo --control-port 8080
+    ports:
+      - "8080:8080"
+    profiles:
+      - demo
+
+  # Large fleet for load testing (100 miners)
+  miner-load-test:
+    build: .
+    command: >
+      miner-sim fleet
+      --count 100
+      --base-ip 172.20.0
+      --start-ip 10
+      --control-port 8080
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    profiles:
+      - load-test
+
+networks:
+  miner-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

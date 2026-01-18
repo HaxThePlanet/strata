@@ -1,0 +1,72 @@
+version: '3.8'
+
+# Development override - run with:
+# docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+
+services:
+  postgres:
+    ports:
+      - "5432:5432"
+
+  timescaledb:
+    ports:
+      - "5433:5432"
+
+  redis:
+    ports:
+      - "6379:6379"
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    volumes:
+      - ./backend:/app
+    environment:
+      - DEBUG=true
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+
+  celery-worker:
+    volumes:
+      - ./backend:/app
+    command: celery -A app.workers.celery_app worker -l debug --autoreload
+
+  celery-beat:
+    volumes:
+      - ./backend:/app
+    command: celery -A app.workers.celery_app beat -l debug
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000/api
+    ports:
+      - "3001:3001"
+    command: npm run dev -- --host 0.0.0.0
+
+  # Miner Simulator - simulates ASIC mining hardware for testing
+  miner-simulator:
+    build:
+      context: ./simulator
+    command: miner-sim fleet --count 20 --control-port 8080 --base-ip 172.20.0 --start-ip 10
+    ports:
+      - "8081:8080"  # Simulator control dashboard
+    networks:
+      - default
+      - miner-net
+    profiles:
+      - simulator
+
+networks:
+  miner-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
